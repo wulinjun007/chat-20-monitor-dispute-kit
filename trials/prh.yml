@@ -1,0 +1,20 @@
+version: 1
+rules:
+  - expected: 外观成色（按部位写：外壳X处划痕，位置见图X）
+    pattern: /[0-9]{2}新/
+    prh: 「X成新/99新」没有统一标准，对话里列为货不对板高发词
+  - expected: 写出具体瑕疵，或写「本次观察未发现」
+    pattern: 完美
+    prh: 「完美」是主观词
+  - expected: 已实测项目逐个写（DP×?、HDMI×?），未测写「未测」
+    pattern: 功能正常
+    prh: 对话把「功能正常」列为模糊语言重灾区
+  - expected: 划痕X处（位置）
+    pattern: 轻微使用痕迹
+    prh: 对话把「轻微使用痕迹」列为模糊语言重灾区
+  - expected: 逐个列出已测接口
+    pattern: 所有接口
+    prh: 「所有」容易被追问到某个没测过的口
+  - expected: 写明观察条件和坏点数量
+    pattern: /几乎|基本(上)?没/
+    prh: 程度副词无法核对

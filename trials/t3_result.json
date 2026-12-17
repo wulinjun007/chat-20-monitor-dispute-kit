@@ -1,0 +1,26 @@
+{
+ "survey_core": "3.3.1",
+ "out": {
+  "只填了型号和尺寸": {
+   "ok": false,
+   "missing": [
+    "面板类型：Response required.",
+    "维修史：Response required.",
+    "已做纯色测试：Response required.",
+    "坏点/亮点（位置、颜色、数量）：Response required.",
+    "已实测接口：Response required.",
+    "配件：Response required."
+   ]
+  },
+  "纯色只测了白": {
+   "ok": false,
+   "missing": [
+    "已做纯色测试：Please select at least 2 option(s)."
+   ]
+  },
+  "全部填齐": {
+   "ok": true,
+   "missing": []
+  }
+ }
+}

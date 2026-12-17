@@ -1,0 +1,119 @@
+<div class="tool" id="tool-root">
+<p class="src">清单和模板来自对话（来源：用户 Grok 对话，未独立核验）；费率、阈值都是建议值。填写内容只存在这台浏览器里，不会上传。</p>
+<div class="tabs" role="tablist" aria-label="卷宗功能">
+<button role="tab" id="t-form" aria-controls="p-form" aria-selected="true" data-pane="p-form"><span class="ex">A</span>披露表 + 体检</button>
+<button role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false" data-pane="p-copy" tabindex="-1"><span class="ex">B</span>介绍文案</button>
+<button role="tab" id="t-photo" aria-controls="p-photo" aria-selected="false" data-pane="p-photo" tabindex="-1"><span class="ex">C</span>照片视频</button>
+<button role="tab" id="t-pack" aria-controls="p-pack" aria-selected="false" data-pane="p-pack" tabindex="-1"><span class="ex">D</span>打包证据</button>
+<button role="tab" id="t-cost" aria-controls="p-cost" aria-selected="false" data-pane="p-cost" tabindex="-1"><span class="ex">E</span>成本核算</button>
+<button role="tab" id="t-aud" aria-controls="p-aud" aria-selected="false" data-pane="p-aud" tabindex="-1"><span class="ex">F</span>对话自检</button>
+</div>
+
+<section class="pane on" id="p-form" role="tabpanel" aria-labelledby="t-form">
+<div class="grid2">
+<form id="fm" class="sheet" autocomplete="off">
+<h4>1 · 基本信息</h4>
+<div class="row3">
+<label>品牌/型号<input name="model" placeholder="以铭牌为准"></label>
+<label>尺寸/分辨率/刷新率<input name="spec" placeholder="如 27 寸 2560×1440 144Hz"></label>
+<label>面板类型<select name="panel"><option value="">请选择</option><option>IPS</option><option>VA</option><option>TN</option><option>OLED</option><option>不确定</option></select></label>
+</div>
+<div class="row3">
+<label>使用时长/购买时间<input name="age" placeholder="如 个人自用 2 年"></label>
+<label>维修史<select name="repair"><option value="">请选择</option><option>无</option><option>换屏</option><option>修板</option><option>其他</option></select></label>
+<label>预计成交价（元）<input name="price" type="number" min="0" step="10"></label>
+</div>
+<h4>2 · 外观</h4>
+<div class="row3">
+<label>外壳<select name="shell"><option value="">请选择</option><option>无痕</option><option>轻微划痕</option><option>明显磕碰</option></select></label>
+<label>位置 + 数量<input name="shellNote" placeholder="如 底边 2 处细划痕，约 1cm"></label>
+<label>边框<select name="bezel"><option value="">请选择</option><option>完好</option><option>掉漆</option><option>变形</option></select></label>
+</div>
+<h4>3 · 屏幕（纯色测试）</h4>
+<div class="colors" id="fm-colors"></div>
+<div class="row3">
+<label>坏点/亮点/漏光说明<input name="pixelNote" placeholder="位置、颜色、数量"></label>
+<label>漏光<select name="light"><option value="">请选择</option><option>无</option><option>轻微边角</option><option>明显</option></select></label>
+<label>观察距离（cm）<input name="distance" type="number" min="0" placeholder="如 50"></label>
+</div>
+<div class="chips"><label class="chk"><input type="checkbox" name="condDark"> 关灯观察</label><label class="chk"><input type="checkbox" name="condBright"> 亮度约 50%</label><label class="chk"><input type="checkbox" name="hzTested"> 刷新率实测</label><label>实测刷新率 Hz<input name="hz" type="number" min="0" class="sm"></label></div>
+<h4>4 · 接口</h4>
+<div class="ports" id="fm-ports"></div>
+<h4>5 · 配件</h4>
+<div class="row3" id="fm-acc"></div>
+<h4>6 · 交易与证据</h4>
+<div class="row3">
+<label>交付方式<select name="delivery"><option value="pickup">同城自提</option><option value="ship">异地发货</option></select></label>
+<label class="chk"><input type="checkbox" name="testVideo"> 有开机测试视频</label>
+<label class="chk"><input type="checkbox" name="snPhoto"> SN 码已拍</label>
+</div>
+<div class="chips"><label class="chk"><input type="checkbox" name="packVideo"> 录打包全程视频</label><label class="chk"><input type="checkbox" name="insured"> 保价</label><label class="chk"><input type="checkbox" name="chatKeep"> 保留聊天记录</label></div>
+<label>其他瑕疵（如实写，不写「完美」）<textarea name="other" rows="2"></textarea></label>
+<div class="bar"><button type="button" class="btn ghost" id="fm-json">导出 JSON</button><label class="btn ghost file">导入 JSON<input type="file" id="fm-imp" accept=".json,application/json"></label><button type="button" class="btn ghost" id="fm-reset">清空表单</button></div>
+</form>
+<aside class="exhibit" id="rk" aria-live="polite"></aside>
+<a class="pill" id="rk-pill" href="#rk" hidden>缺项 <b id="rk-n">0</b> 处 ↓</a>
+</div>
+</section>
+
+<section class="pane" id="p-copy" role="tabpanel" aria-labelledby="t-copy" hidden>
+<div class="grid2">
+<div><h4>按披露表生成（未测的项目会写「未测」）</h4><textarea id="cp-out" rows="12" readonly aria-label="生成的商品介绍"></textarea>
+<div class="bar"><button class="btn" id="cp-copy" type="button">复制</button><span class="hint" id="cp-meta"></span></div></div>
+<div><h4>检查任意文案里的模糊词</h4><textarea id="ln-in" rows="8" aria-label="要检查的文案" placeholder="粘贴你已经写好的商品描述"></textarea>
+<button class="btn ghost" id="ln-demo" type="button">载入对话里的模板</button><ol id="ln-out" class="hits"></ol></div>
+</div>
+</section>
+
+<section class="pane" id="p-photo" role="tabpanel" aria-labelledby="t-photo" hidden>
+<p class="hint">对话建议 9 张以内（闲鱼限制）+ 可选短视频。勾选会自动保存。</p>
+<div class="prog"><i id="ph-bar"></i><span id="ph-n"></span></div>
+<ol id="ph-list" class="check"></ol>
+<h4>视频</h4><ol id="vd-list" class="check"></ol>
+</section>
+
+<section class="pane" id="p-pack" role="tabpanel" aria-labelledby="t-pack" hidden>
+<div class="grid2">
+<div><ol id="pk-list" class="check"></ol></div>
+<div class="sheet">
+<h4>外箱尺寸（对话：比显示器大 10–15cm）</h4>
+<div class="row3"><label>长 cm<input id="bx-l" type="number" min="0" value="62"></label><label>宽 cm<input id="bx-w" type="number" min="0" value="12"></label><label>高 cm<input id="bx-h" type="number" min="0" value="40"></label></div>
+<p class="tagline" id="bx-out" aria-live="polite"></p>
+<h4>证据存档到哪天（对话：至少 15 天）</h4>
+<label>发货日期<input id="kp-date" type="date"></label>
+<p class="tagline" id="kp-out" aria-live="polite"></p>
+</div>
+</div>
+</section>
+
+<section class="pane" id="p-cost" role="tabpanel" aria-labelledby="t-cost" hidden>
+<div class="grid2">
+<div class="sheet">
+<div class="row3">
+<label>成交价（元）<input id="c-price" type="number" min="0" value="800"></label>
+<label>商品成本（元）<input id="c-cost" type="number" min="0" value="400"></label>
+<label>平台费率<select id="c-mode"><option value="normal">普通账号 0.6% 封顶 60</option><option value="shop">鱼小铺 1.6% 不封顶</option><option value="custom">自定义</option></select></label>
+</div>
+<div class="row3" id="c-custom" hidden><label>自定义费率 %<input id="c-rate" type="number" min="0" step="0.1" value="1"></label><label>封顶（元，空 = 不封顶）<input id="c-cap" type="number" min="0"></label><span></span></div>
+<div class="row3">
+<label>包装（元，对话 15–40）<input id="c-pack" type="number" min="0" value="30"></label>
+<label>运费（元）<input id="c-ship" type="number" min="0" value="0"></label>
+<label>测试时间折算（元，对话 20–50）<input id="c-test" type="number" min="0" value="30"></label>
+</div>
+<div class="row3">
+<label>退货风险预留（元，对话 50–150）<input id="c-risk" type="number" min="0" value="100"></label>
+<label>其他附加服务（元）<input id="c-other" type="number" min="0" value="0"></label>
+<span></span>
+</div>
+<p class="hint" id="c-note"></p>
+</div>
+<div class="exhibit" id="c-out" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="pane" id="p-aud" role="tabpanel" aria-labelledby="t-aud" hidden>
+<p class="hint">用对话自己的示例数字复算。「对得上」只说明算术自洽，不说明数字真实。</p>
+<ol id="a-out" class="audit"></ol>
+<h4>对话里没有证据支撑的判断</h4><ul id="a-claims"></ul>
+</section>
+</div>
