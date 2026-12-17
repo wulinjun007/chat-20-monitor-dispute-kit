@@ -1,4 +1,6 @@
-[
+/* 对话 20 的 GitHub 仓库评分榜。20 个仓库的最新提交、日期（上海时间）、star 和许可核对于 2026-12-17。
+   评分 = 适配 40 + 协同 30 + 追踪恢复 20 + 维护许可 10。数据由 GitHub API 取得；替换了原来的 data/repos-ranked.json。 */
+window.REPOS = [
  {
   "rank": 1,
   "name": "textlint/textlint",
@@ -14,7 +16,8 @@
   "sha": "b003b44",
   "date": "2026-12-09 20:03",
   "lic": "MIT",
-  "desc": "textlint is the pluggable linter for natural language text."
+  "desc": "textlint is the pluggable linter for natural language text.",
+  "url": "https://github.com/textlint/textlint"
  },
  {
   "rank": 2,
@@ -31,7 +34,8 @@
   "sha": "1d97818",
   "date": "2026-12-15 21:50",
   "lic": "GPL-3.0",
-  "desc": "ExifTool meta information reader/writer"
+  "desc": "ExifTool meta information reader/writer",
+  "url": "https://github.com/exiftool/exiftool"
  },
  {
   "rank": 3,
@@ -48,7 +52,8 @@
   "sha": "4830153",
   "date": "2026-12-17 02:29",
   "lic": "MIT",
-  "desc": "Open-source JavaScript form library for React, Angular, Vue, and plain JavaScript. Render dynamic JSON-driven forms, multi-step form wizards, surveys, quizzes, and other data-entry tools."
+  "desc": "Open-source JavaScript form library for React, Angular, Vue, and plain JavaScript. Render dynamic JSON-driven forms, multi-step form wizards, surveys, quizzes, and other data-entry tools.",
+  "url": "https://github.com/surveyjs/survey-library"
  },
  {
   "rank": 4,
@@ -65,7 +70,8 @@
   "sha": "9e930b0",
   "date": "2026-12-17 14:51",
   "lic": "Apache-2.0",
-  "desc": "A React component for building Web forms from JSON Schema."
+  "desc": "A React component for building Web forms from JSON Schema.",
+  "url": "https://github.com/rjsf-team/react-jsonschema-form"
  },
  {
   "rank": 5,
@@ -82,7 +88,8 @@
   "sha": "0f71ad5",
   "date": "2026-12-08 20:01",
   "lic": "MIT",
-  "desc": "Customizable JSON Schema-based forms with React, Angular and Vue support out of the box."
+  "desc": "Customizable JSON Schema-based forms with React, Angular and Vue support out of the box.",
+  "url": "https://github.com/eclipsesource/jsonforms"
  },
  {
   "rank": 6,
@@ -99,7 +106,8 @@
   "sha": "f177fe3",
   "date": "2026-04-24 21:46",
   "lic": "MIT",
-  "desc": "The fastest JSON schema Validator. Supports JSON Schema draft-04/06/07/2019-09/2020-12 and JSON Type Definition (RFC8927)"
+  "desc": "The fastest JSON schema Validator. Supports JSON Schema draft-04/06/07/2019-09/2020-12 and JSON Type Definition (RFC8927)",
+  "url": "https://github.com/ajv-validator/ajv"
  },
  {
   "rank": 7,
@@ -116,7 +124,8 @@
   "sha": "56e11df",
   "date": "2026-12-17 14:22",
   "lic": "LGPL-2.1+，启用可选部分后为 GPL-2.0+（LICENSE.md 原文）",
-  "desc": "Mirror of https://git.ffmpeg.org/ffmpeg.git"
+  "desc": "Mirror of https://git.ffmpeg.org/ffmpeg.git",
+  "url": "https://github.com/FFmpeg/FFmpeg"
  },
  {
   "rank": 8,
@@ -133,7 +142,8 @@
   "sha": "dbf7d47",
   "date": "2026-12-17 05:25",
   "lic": "GPL-2.0",
-  "desc": "Control monitor settings using DDC/CI and USB"
+  "desc": "Control monitor settings using DDC/CI and USB",
+  "url": "https://github.com/rockowitz/ddcutil"
  },
  {
   "rank": 9,
@@ -150,7 +160,8 @@
   "sha": "9c0c1bf",
   "date": "2026-01-08 22:26",
   "lic": "CC-BY-4.0",
-  "desc": "EDID repository for LCD monitors"
+  "desc": "EDID repository for LCD monitors",
+  "url": "https://github.com/linuxhw/EDID"
  },
  {
   "rank": 10,
@@ -167,7 +178,8 @@
   "sha": "6940b03",
   "date": "2025-03-10 12:04",
   "lic": "MIT",
-  "desc": "Naive linter for English prose"
+  "desc": "Naive linter for English prose",
+  "url": "https://github.com/btford/write-good"
  },
  {
   "rank": 11,
@@ -184,7 +196,8 @@
   "sha": "2780a50",
   "date": "2026-12-12 23:24",
   "lic": "MIT（LICENSE 原文）",
-  "desc": "Client/server side PDF printing in pure JavaScript"
+  "desc": "Client/server side PDF printing in pure JavaScript",
+  "url": "https://github.com/bpampuch/pdfmake"
  },
  {
   "rank": 12,
@@ -201,7 +214,8 @@
   "sha": "cb7902a",
   "date": "2026-08-14 18:03",
   "lic": "LGPL-2.1-or-later OR BSD-4-Clause（LICENSE.md 原文）",
-  "desc": "Probe for hardware, check operability and find drivers"
+  "desc": "Probe for hardware, check operability and find drivers",
+  "url": "https://github.com/linuxhw/hw-probe"
  },
  {
   "rank": 13,
@@ -218,7 +232,8 @@
   "sha": "b53cd68",
   "date": "2026-12-15 19:49",
   "lic": "BSD-3-Clause",
-  "desc": "Saleor Core: the high performance, composable, headless commerce API."
+  "desc": "Saleor Core: the high performance, composable, headless commerce API.",
+  "url": "https://github.com/saleor/saleor"
  },
  {
   "rank": 14,
@@ -235,7 +250,8 @@
   "sha": "9a57595",
   "date": "2024-11-28 01:45",
   "lic": "MIT",
-  "desc": "Catch insensitive, inconsiderate writing"
+  "desc": "Catch insensitive, inconsiderate writing",
+  "url": "https://github.com/get-alex/alex"
  },
  {
   "rank": 15,
@@ -252,7 +268,8 @@
   "sha": "0e858f5",
   "date": "2026-12-16 21:43",
   "lic": "MIT",
-  "desc": "Headless open-source eCommerce platform on top of PHP/Symfony/API Platform"
+  "desc": "Headless open-source eCommerce platform on top of PHP/Symfony/API Platform",
+  "url": "https://github.com/Sylius/Sylius"
  },
  {
   "rank": 16,
@@ -269,7 +286,8 @@
   "sha": "a329df3",
   "date": "2026-12-17 15:02",
   "lic": "MIT（Enterprise 部分除外，LICENSE 原文）",
-  "desc": "The world's most flexible commerce platform for agents and developers"
+  "desc": "The world's most flexible commerce platform for agents and developers",
+  "url": "https://github.com/medusajs/medusa"
  },
  {
   "rank": 17,
@@ -286,7 +304,8 @@
   "sha": "93dd36e",
   "date": "2021-11-12 08:13",
   "lic": "MIT",
-  "desc": "Create and modify PDF documents in any JavaScript environment"
+  "desc": "Create and modify PDF documents in any JavaScript environment",
+  "url": "https://github.com/Hopding/pdf-lib"
  },
  {
   "rank": 18,
@@ -303,7 +322,8 @@
   "sha": "b4a369d",
   "date": "2026-12-17 01:36",
   "lic": "AGPL-3.0",
-  "desc": "High performance self-hosted photo and video management solution."
+  "desc": "High performance self-hosted photo and video management solution.",
+  "url": "https://github.com/immich-app/immich"
  },
  {
   "rank": 19,
@@ -320,7 +340,8 @@
   "sha": "720ecdb",
   "date": "2026-12-17 04:53",
   "lic": "AGPL-3.0（LICENSE 原文）",
-  "desc": "AI-Powered Photos App 🌈💎✨"
+  "desc": "AI-Powered Photos App 🌈💎✨",
+  "url": "https://github.com/photoprism/photoprism"
  },
  {
   "rank": 20,
@@ -337,6 +358,7 @@
   "sha": "4d86b08",
   "date": "2026-12-14 23:28",
   "lic": "MIT",
-  "desc": "A Windows desktop tool to adjust the brightness of multiple monitors with ease"
+  "desc": "A Windows desktop tool to adjust the brightness of multiple monitors with ease",
+  "url": "https://github.com/emoacht/Monitorian"
  }
-]
+];

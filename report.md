@@ -1,5 +1,7 @@
 # 对话 20｜二手显示器争议卷宗：披露表、照片清单、介绍文案、打包检查、成本核算 — 完整报告
 
+> 改版说明（2026-12-18）：网站已改为 Keynote Bento 风格，并新增「全球参照」「设计依据」等板块；本报告正文保留原对话调研内容，旧版生成脚本与旧配图文件已移除，最新结构与验证见 README.md、iterations/ROUND_LOG.md、trials/VERIFY.md。
+
 > 六类争议各配一张要填的表：填完即时体检缺项，自动生成不含模糊词的介绍，算清一单到底赚多少
 
 线上地址：https://wulinjun007.github.io/chat-20-monitor-dispute-kit/　仓库：https://github.com/wulinjun007/chat-20-monitor-dispute-kit
