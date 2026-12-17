@@ -26,8 +26,10 @@
 | 11 | 首轮做的「每个瓦片随滚动淡入 + 数字滚动 + 条形随滚动生长」与 taste-skill（Leonxlnx/taste-skill，GitHub 130k star）的 Never 清单第一条冲突：「A card, row or tile that fades in on scroll」；且进场用 opacity 会让自动化颜色检查读到半透明混色 | 删掉滚动揭示、数字滚动、条形生长；动效只留首屏进场（只位移、不改透明度）+ 操作反馈；`reduced-motion` 下轮播不自动播放 | 新增断言「没有 .rv 元素」「减少动效下 2.9 秒后仍全黑」；axe 对比度误报消失 |
 | 12 | 390px 宽下首屏文字贴边（`.hero` 的 760px 断点用了 `padding` 简写覆盖 `.wrap`） | 改 `padding-block` | 390 截图首屏左右各 16px；`scrollWidth` 390 = 视口宽 |
 | 13 | 09 节动效对照表被挤成 5 列窄条，每行高约 350px，`cubic-bezier(...)` 从中间断行 | 加 `colgroup` 列宽、表格 `min-width: 920px` 可横向滚动（容器可聚焦）、`code` 不换行、每行按来源分行 | 截图 22：行高约 110px，数值整行可读 |
+| 14 | 线上第一次跑界面测试 36/37：配图断言失败。在线上实测，懒加载的 `pack.jpeg` 在滚动后 400 ms 时 `complete=false`，2 秒后才加载完 | 测试改为 `waitForFunction` 等两张图都 `complete`（最多 8 秒），页面不改 | 线上重跑 37/37 |
 
 ## 测试改动
 
 - `tests/ui.mjs` 不再写死 `/workspace/...` 的 playwright 路径：优先用全局 `playwright`（本机 Chrome 通道，不下载浏览器），找不到再找本地；`axe-core` 可用环境变量 `AXE_CORE` 指定。
+- 配图加载断言改为显式等待（线上首跑暴露 400 ms 不够，见第 14 轮）。
 - 新增 9 条界面断言（共 37 条）：纯色测试三种画面读数、争议板 6 张瓦片与缺项合计、填齐后争议板全绿、无 `.rv` 元素、仓库榜行数与筛选/详情、设计系统榜行数与筛选、全球参照条数与标注、风险主题筛选、减少动效下轮播不自动切换。

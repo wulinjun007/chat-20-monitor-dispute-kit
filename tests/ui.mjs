@@ -14,8 +14,9 @@ const b = await chromium.launch({ channel: process.env.PW_CHANNEL || "chrome", h
 const res=[]; const t=(n,ok,info="")=>res.push({name:n,ok:!!ok,info});
 const p = await b.newPage({ viewport:{ width:1360, height:900 }, acceptDownloads:true }); const errs=[]; p.on("pageerror",e=>errs.push(String(e))); p.on("console",m=>{ if(m.type()==="error") errs.push(m.text()); }); p.on("dialog",d=>d.accept());
 await p.goto(url,{waitUntil:"networkidle"}); await p.evaluate(()=>localStorage.clear()); await p.reload({waitUntil:"networkidle"});
-await p.locator("img[data-img=pack]").scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
-t("两张 AI 图已加载", await p.evaluate(()=>[...document.querySelectorAll("img[data-img]")].every(i=>i.complete&&i.naturalWidth>0))); await p.evaluate(()=>scrollTo(0,0));
+await p.locator("img[data-img=pack]").scrollIntoViewIfNeeded();
+const imgsOk=await p.waitForFunction(()=>[...document.querySelectorAll("img[data-img]")].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:8000}).then(()=>true).catch(()=>false);
+t("两张 AI 图已加载", imgsOk, await p.evaluate(()=>[...document.querySelectorAll("img[data-img]")].map(i=>i.dataset.img+":"+(i.complete&&i.naturalWidth>0)).join(" "))); await p.evaluate(()=>scrollTo(0,0));
 t("10 个章节都在，最后一节 id=verify", await p.evaluate(()=>document.querySelectorAll("section.sec").length===10 && document.querySelector("section.sec:last-of-type").id==="verify"));
 await p.screenshot({path:out+"/01-hero.png"});
 await p.click("#rig .swatch[data-c=white]"); const rw=await p.textContent("#rig-read");
